@@ -1,0 +1,13 @@
+# Never bake secrets, private holdout splits, local venvs, or run artifacts into public images
+.git/
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+runs/
+logs/
+liquidbench/data/private/
+.DS_Store

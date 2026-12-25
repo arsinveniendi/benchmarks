@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Private holdout split & local evaluation runs (NEVER commit private holdout data)
+liquidbench/data/private/
+LIQUIDBENCH_PLAN.md
+runs/
+logs/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+!.env.example

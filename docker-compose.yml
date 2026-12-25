@@ -1,0 +1,29 @@
+services:
+  liquidbench:
+    image: ghcr.io/arsinveniendi/liquidbench:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    read_only: true
+    tmpfs:
+      - "/tmp:size=512m,noexec,nosuid,nodev"
+    pids_limit: 128
+    mem_limit: 4g
+    volumes:
+      - ./runs:/workspace/runs
+    environment:
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+      - GEMINI_API_KEY
+      - OPENAI_COMPAT_API_KEY
+      - NORMA_BENCHMARK_API_URL
+      - NORMA_BENCHMARK_API_KEY
+    # Uncomment ONLY when evaluating against a local vLLM/SGLang/Ollama server on the host:
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+    # For fully offline / sandboxed grading of local targets (opentrons, pylabrobot, venus_csv, refusal), set:
+    # network_mode: "none"
