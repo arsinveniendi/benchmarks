@@ -381,7 +381,7 @@ class AnthropicProvider(BaseProvider):
         *,
         api_key: Optional[str] = None,
         base_url: Optional[str] = None,
-        timeout_sec: float = 120.0,
+        timeout_sec: float = 300.0,
         max_retries: int = 4,
         base_delay: float = 0.5,
     ) -> None:
